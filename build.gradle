@@ -1,0 +1,37 @@
+plugins {
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+// The 2018 Eclipse layout keeps sources in src/ rather than src/main/java.
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+    }
+}
+
+javafx {
+    version = '21.0.5'
+    modules = ['javafx.controls']
+}
+
+application {
+    mainClass = 'neuralnetwork._RunNN_FC_ReLU_Bais'
+}
+
+// The code reads ./data and writes ./logs, so always run from the project folder.
+tasks.named('run') {
+    workingDir = projectDir
+    doFirst { file('logs').mkdirs() }
+}
